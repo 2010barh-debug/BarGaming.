@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarGaming | העולם שלי</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Rubik', sans-serif;
+    color: #745789;
+    background: linear-gradient(135deg, #d9c9eb, #cdb9e5, #e2d2ef, #cbb8e5);
+    background-size: 300% 300%;
+    animation: backgroundMove 12s ease infinite;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 45px 20px 75px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.decor {
+    color: #a77dbd;
+    font-size: 25px;
+    letter-spacing: 7px;
+    margin-bottom: 20px;
+    animation: bob 3s ease-in-out infinite;
+}
+
+.title-wrap {
+    animation: titleJump 2.5s ease-in-out infinite;
+}
+
+h1 {
+    font-size: clamp(44px, 7vw, 65px);
+    font-weight: 600;
+    margin: 10px 0;
+    background: linear-gradient(90deg, #805a9f, #d184b9, #795da9, #d184b9);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: titleGlow 4s ease infinite, appear 1s ease both;
+    cursor: pointer;
+    transition: transform .3s ease, filter .3s ease;
+}
+
+h1:active {
+    transform: scale(1.15) rotate(-2deg);
+    filter: drop-shadow(0 0 15px #d184b9);
+}
+
+.subtitle {
+    color: #806b96;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.9;
+    margin: 5px 0 30px;
+    animation: appear 1.3s ease both;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 45px;
+    animation: appear 1.3s ease both;
+    flex-wrap: wrap;
+}
+
+.nav-button {
+    text-decoration: none;
+    color: white;
+    background: #b995d0;
+    padding: 9px 24px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: #956caf;
+    transform: scale(1.08);
+}
+
+.coming-soon {
+    width: min(90%, 650px);
+    padding: 55px 30px;
+    border-radius: 30px;
+    background: rgba(218, 201, 235, .9);
+    border: 1px solid #cbb5df;
+    box-shadow: 0 12px 35px rgba(116, 87, 137, .16);
+    animation: cardPop 1s cubic-bezier(.2,.8,.2,1) both;
+    transition: .4s ease;
+}
+
+.coming-soon:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(116,87,137,.25);
+}
+
+.coming-icon {
+    font-size: 58px;
+    margin-bottom: 20px;
+    animation: iconBounce 2s ease-in-out infinite;
+}
+
+.coming-soon h2 {
+    font-size: 27px;
+    font-weight: 500;
+    color: #805a9f;
+    margin: 0 0 15px;
+}
+
+.coming-soon p {
+    font-size: 16px;
+    font-weight: 300;
+    color: #806b96;
+    line-height: 2;
+    margin: 0;
+}
+
+.small-decor {
+    color: #b58acb;
+    font-size: 23px;
+    letter-spacing: 8px;
+    margin-top: 30px;
+    animation: bob 3s ease-in-out infinite;
+}
+
+.float {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    animation: flyAround 7s ease-in-out infinite;
+}
+
+.f1 { top: 12%; left: 12%; font-size: 30px; }
+.f2 { top: 72%; left: 8%; font-size: 25px; animation-delay: 1s; }
+.f3 { top: 18%; right: 12%; font-size: 30px; animation-delay: 2s; }
+.f4 { top: 75%; right: 10%; font-size: 28px; animation-delay: 3s; }
+.f5 { top: 45%; left: 4%; font-size: 22px; animation-delay: 1.5s; }
+.f6 { top: 48%; right: 5%; font-size: 24px; animation-delay: 2.5s; }
+
+footer {
+    text-align: center;
+    color: #927ba7;
+    font-size: 12px;
+    padding: 17px;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        background-position: 0% 50%;
+        filter: drop-shadow(0 0 0 transparent);
+    }
+    50% {
+        background-position: 100% 50%;
+        filter: drop-shadow(0 0 10px #c59bdc);
+    }
+}
+
+@keyframes titleJump {
+    0%, 70%, 100% { transform: translateY(0); }
+    78% { transform: translateY(-13px); }
+    86% { transform: translateY(0); }
+    93% { transform: translateY(-5px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardPop {
+    0% { opacity: 0; transform: translateY(50px) scale(.8); }
+    70% { opacity: 1; transform: translateY(-8px) scale(1.03); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes flyAround {
+    0% { transform: translate(0, 0) rotate(0deg) scale(.8); opacity: .3; }
+    25% { transform: translate(20px, -30px) rotate(90deg) scale(1.2); opacity: 1; }
+    50% { transform: translate(-10px, -55px) rotate(180deg) scale(.9); opacity: .7; }
+    75% { transform: translate(-25px, -20px) rotate(270deg) scale(1.2); opacity: 1; }
+    100% { transform: translate(0, 0) rotate(360deg) scale(.8); opacity: .3; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="float f1">✿</div>
+<div class="float f2">♡</div>
+<div class="float f3">✧</div>
+<div class="float f4">🌸</div>
+<div class="float f5">୨୧</div>
+<div class="float f6">✿</div>
+
+<main class="page">
+
+    <div class="decor">୨୧ ♡ ୨୧</div>
+
+    <div class="title-wrap">
+        <h1>העולם שלי</h1>
+    </div>
+
+    <p class="subtitle">
+        הצצה קטנה לעולם המיינקראפט שלי ♡
+    </p>
+
+    <nav class="navigation">
+        <a class="nav-button" href="minecraft.html">חזרה לעולם המיינקראפט</a>
+        <a class="nav-button" href="index.html">חזרה לעמוד הבית</a>
+    </nav>
+
+    <section class="coming-soon">
+
+        <div class="coming-icon">🌷</div>
+
+        <h2>העולם שלי עדיין בבנייה...</h2>
+
+        <p>
+            אני עובדת על דברים חדשים ומרגשים!<br>
+            בקרוב אשתף כאן תמונות, הרפתקאות<br>
+            ורגעים מהעולם שלי במיינקראפט ♡
+        </p>
+
+        <div class="small-decor">✧ ♡ ✧</div>
+
+    </section>
+
+</main>
+
+<footer>BarGaming © 2026</footer>
+
+</body>
+</html>

@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>שאלות ותשובות | BarGaming</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Rubik', sans-serif;
+    color: #745789;
+    background: linear-gradient(135deg, #d9c9eb, #cdb9e5, #e2d2ef, #cbb8e5);
+    background-size: 300% 300%;
+    animation: backgroundMove 12s ease infinite;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 45px 20px 75px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.back {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    color: #806397;
+    text-decoration: none;
+    background: rgba(255,255,255,.25);
+    padding: 11px 18px;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.back:hover {
+    background: #eadcf5;
+    transform: translateY(-4px);
+}
+
+.decor {
+    color: #a77dbd;
+    font-size: 25px;
+    letter-spacing: 7px;
+    margin: 25px 0 15px;
+    animation: bob 3s ease-in-out infinite;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 60px);
+    font-weight: 600;
+    margin: 10px 0;
+    background: linear-gradient(90deg, #805a9f, #d184b9, #795da9, #d184b9);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: titleGlow 4s ease infinite, appear 1s ease both;
+}
+
+.subtitle {
+    color: #806b96;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.9;
+    margin: 5px 0 35px;
+    animation: appear 1.3s ease both;
+}
+
+.section-title {
+    color: #805f98;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 15px 0 20px;
+}
+
+.questions {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+details {
+    text-align: right;
+    background: rgba(218, 201, 235, .9);
+    border: 1px solid #cbb5df;
+    border-radius: 20px;
+    padding: 0 22px;
+    box-shadow: 0 8px 25px rgba(116, 87, 137, .10);
+    transition: .3s ease;
+    opacity: 0;
+    animation: cardPop 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+details:nth-child(1) { animation-delay: .2s; }
+details:nth-child(2) { animation-delay: .3s; }
+details:nth-child(3) { animation-delay: .4s; }
+details:nth-child(4) { animation-delay: .5s; }
+details:nth-child(5) { animation-delay: .6s; }
+details:nth-child(6) { animation-delay: .7s; }
+details:nth-child(7) { animation-delay: .8s; }
+details:nth-child(8) { animation-delay: .9s; }
+
+details:hover {
+    background: #eadcf5;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(116, 87, 137, .18);
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 0;
+    color: #76588c;
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "+";
+    color: #a77dbd;
+    font-size: 25px;
+    transition: .3s;
+}
+
+details[open] summary::after {
+    content: "−";
+    transform: rotate(180deg);
+}
+
+.answer {
+    color: #927ba7;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    padding: 0 0 20px;
+    animation: answerAppear .3s ease;
+}
+
+.help-card {
+    width: 100%;
+    max-width: 780px;
+    margin-top: 38px;
+    padding: 30px 20px;
+    border-radius: 24px;
+    background: rgba(218, 201, 235, .9);
+    border: 1px solid #cbb5df;
+    box-shadow: 0 8px 25px rgba(116, 87, 137, .12);
+    animation: cardPop 1s ease both;
+}
+
+.help-card h2 {
+    color: #805f98;
+    font-size: 23px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.help-card p {
+    color: #927ba7;
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin: 0 0 20px;
+}
+
+.discord-button {
+    display: inline-block;
+    background: #b995d0;
+    color: white;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 22px;
+    transition: .3s;
+}
+
+.discord-button:hover {
+    background: #956caf;
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 8px 20px #c7a3e5;
+}
+
+.bottom-decor {
+    margin-top: 40px;
+    color: #a17db5;
+    font-size: 21px;
+    letter-spacing: 5px;
+    animation: bob 3s ease-in-out infinite;
+}
+
+footer {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    color: #927ba7;
+    font-size: 12px;
+    padding: 0 0 17px;
+}
+
+.float {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    animation: flyAround 7s ease-in-out infinite;
+}
+
+.f1 { top: 12%; left: 12%; font-size: 30px; }
+.f2 { top: 72%; left: 8%; font-size: 25px; animation-delay: 1s; }
+.f3 { top: 18%; right: 12%; font-size: 30px; animation-delay: 2s; }
+.f4 { top: 75%; right: 10%; font-size: 28px; animation-delay: 3s; }
+.f5 { top: 45%; left: 4%; font-size: 22px; animation-delay: 1.5s; }
+.f6 { top: 48%; right: 5%; font-size: 24px; animation-delay: 2.5s; }
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes titleGlow {
+    0%, 100% { background-position: 0% 50%; filter: drop-shadow(0 0 0 transparent); }
+    50% { background-position: 100% 50%; filter: drop-shadow(0 0 10px #c59bdc); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardPop {
+    0% { opacity: 0; transform: translateY(35px) scale(.96); }
+    70% { opacity: 1; transform: translateY(-5px) scale(1.01); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes flyAround {
+    0% { transform: translate(0, 0) rotate(0deg) scale(.8); opacity: .3; }
+    25% { transform: translate(20px, -30px) rotate(90deg) scale(1.2); opacity: 1; }
+    50% { transform: translate(-10px, -55px) rotate(180deg) scale(.9); opacity: .7; }
+    75% { transform: translate(-25px, -20px) rotate(270deg) scale(1.2); opacity: 1; }
+    100% { transform: translate(0, 0) rotate(360deg) scale(.8); opacity: .3; }
+}
+
+@keyframes answerAppear {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+    .back { top: 15px; right: 15px; }
+    .page { padding-top: 75px; }
+    summary { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="float f1">✿</div>
+<div class="float f2">♡</div>
+<div class="float f3">✧</div>
+<div class="float f4">🌸</div>
+<div class="float f5">୨୧</div>
+<div class="float f6">✿</div>
+
+<main class="page">
+
+    <a class="back" href="index.html">← חזרה לבית</a>
+
+    <div class="decor">୨୧ ♡ ୨୧</div>
+
+    <h1>שאלות ותשובות</h1>
+
+    <p class="subtitle">
+        משהו לא ברור? אולי התשובה כבר כאן ♡<br>
+        ריכזתי כאן כמה דברים שיכולים לעזור
+    </p>
+
+    <h2 class="section-title">♡ שאלות נפוצות</h2>
+
+    <section class="questions">
+
+        <details>
+            <summary>איך מתקינים מודים במיינקראפט?</summary>
+            <div class="answer">
+                קודם צריך לוודא שהמוד מתאים לגרסת המשחק ולתוכנת הטעינה שלו,
+                כמו Forge או Fabric. מורידים את המוד ממקור אמין,
+                ואז פועלים לפי הוראות ההתקנה שלו.
+            </div>
+        </details>
+
+        <details>
+            <summary>מה ההבדל בין מודים לחבילות משאבים?</summary>
+            <div class="answer">
+                מודים מוסיפים או משנים דברים במשחק, כמו יצורים, כלים ואפשרויות חדשות.
+                חבילות משאבים משנות בעיקר את המראה והצלילים של המשחק.
+            </div>
+        </details>
+
+        <details>
+            <summary>איך מתקינים שיידרים?</summary>
+            <div class="answer">
+                שיידרים משנים את התאורה, הצללים והמים במשחק.
+                צריך לוודא שהם מתאימים לגרסה שלך ולתוכנה שבה את משתמשת,
+                כמו Iris או OptiFine.
+            </div>
+        </details>
+
+        <details>
+            <summary>למה מוד לא עובד לי?</summary>
+            <div class="answer">
+                יכול להיות שהמוד לא מתאים לגרסת המשחק, לטעינת המודים
+                או למודים אחרים שמותקנים אצלך. כדאי לבדוק את דרישות המוד
+                ואת הודעת השגיאה שמופיעה.
+            </div>
+        </details>
+
+        <details>
+            <summary>איפה אפשר למצוא חבילות ומודים?</summary>
+            <div class="answer">
+                אפשר למצוא מודים וחבילות באתרים מוכרים כמו
+                Modrinth ו-CurseForge. תמיד כדאי לבדוק התאמה לגרסה
+                ולהוריד רק ממקורות אמינים.
+            </div>
+        </details>
+
+        <details>
+            <summary>איך יודעים איזו גרסה של מיינקראפט יש לי?</summary>
+            <div class="answer">
+                פותחים את Minecraft Launcher ובודקים את הגרסה
+                שמופיעה ליד כפתור ההפעלה או בפרופיל המשחק שבחרת.
+            </div>
+        </details>
+
+        <details>
+            <summary>אפשר לבקש עזרה אם משהו לא עובד?</summary>
+            <div class="answer">
+                בטח! אפשר לפנות אליי דרך שרת הדיסקורד שלי
+                ולכתוב מה הבעיה, באיזו גרסה את משתמשת ומה כבר ניסית.
+            </div>
+        </details>
+
+        <details>
+            <summary>איך מציעים רעיון לאתר?</summary>
+            <div class="answer">
+                אפשר לשלוח לי הודעה בדיסקורד עם הרעיון שלך.
+                אשמח לשמוע הצעות לדברים חדשים שאפשר להוסיף לאתר!
+            </div>
+        </details>
+
+    </section>
+
+    <section class="help-card">
+        <div class="decor">♡ ✧ ♡</div>
+        <h2>עדיין צריכה עזרה?</h2>
+        <p>
+            לא מצאת את מה שחיפשת?<br>
+            אפשר להצטרף לשרת הדיסקורד שלי ולפנות אליי לעזרה.
+        </p>
+        <a class="discord-button"
+           href="https://discord.gg/HNCmpTz3A7"
+           target="_blank"
+           rel="noopener noreferrer">
+            מעבר לשרת הדיסקורד
+        </a>
+    </section>
+
+    <div class="bottom-decor">♡ ✧ ୨୧ ✧ ♡</div>
+
+</main>
+
+<footer>BarGaming © 2026</footer>
+
+</body>
+</html>
